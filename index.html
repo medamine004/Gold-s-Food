@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - gold food</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #FACC15; /* Nouvelle couleur principale */
+            color: #3d2c1b;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        html {
+  font-size: clamp(14px, 3.5vw, 16px);
+}
+
+        .logo-container {
+            text-align: center;
+            padding: 10px 20px 60px;
+            background-color: #FACC15;
+        }
+
+        .logo-container img {
+            width: 420px;
+            max-width: 94vw;
+            height: auto;
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            animation: logoSimpleAppear 1.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        @keyframes logoSimpleAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-subtitle {
+            max-width: 900px;
+            margin: 40px auto 0;
+            padding: 0 20px;
+            font-size: 1.35rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: #333; /* Texte plus foncé pour bonne lisibilité sur fond jaune */
+            text-align: center;
+            opacity: 0;
+            animation: fadeInSubtitle 1.6s ease-out 0.9s forwards;
+        }
+
+        @keyframes fadeInSubtitle {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .menu-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 4.2rem;
+            color: #333;
+            margin: 20px 0 70px;
+            position: relative;
+        }
+
+        .menu-title::after {
+            content: '';
+            display: block;
+            width: 140px;
+            height: 5px;
+            background-color: #333;
+            margin: 15px auto 0;
+            border-radius: 3px;
+        }
+
+        .section-tab {
+            display: block;
+            position: relative;
+            margin: 30px auto;
+            max-width: 750px;
+            height: 220px;
+            border-radius: 25px;
+            overflow: hidden;
+            text-decoration: none;
+            transition: all 0.5s ease;
+            border: 6px solid #FFE066; /* Nouvelle couleur de cadre */
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            min-height: 160px;
+            height: auto;
+        }
+
+        .section-tab::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.65));
+            z-index: 1;
+        }
+
+        .section-tab:active {
+            transform: scale(0.96);
+        }
+
+        .section-tab img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tab-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 2;
+            width: 100%;
+            padding: 12px;
+        }
+
+        .tab-content i {
+            font-size: 3.2rem;
+            color: #FFE066; /* Icône en jaune clair pour rappel du cadre */
+            margin-bottom: 14px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+            display: block;
+        }
+
+        .tab-content div {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 18px rgba(0,0,0,0.9);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: #333; /* Fond sombre pour contraste avec le jaune */
+            color: #fdfaf5;
+            padding: 80px 20px 60px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .footer-text {
+            font-size: 1.4rem;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .footer-text span {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            display: block;
+            margin-top: 12px;
+        }
+
+        .footer-phone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+        }
+
+        .footer-phone i {
+            font-size: 2rem;
+            color: #FACC15; /* Jaune principal dans le footer */
+            margin-bottom: 10px;
+        }
+
+        .footer-phone strong {
+            color: #FACC15;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .social-links a {
+            color: #fdfaf5;
+            font-size: 2.8rem;
+            transition: all 0.4s ease;
+        }
+
+        .social-links a:hover {
+            color: #FACC15;
+            transform: scale(1.2);
+        }
+
+        .copyright {
+            font-size: 1rem;
+            opacity: 0.8;
+            margin-top: 20px;
+            font-weight: 500;
+        }
+        
+
+  body {
+    font-size: 14px;
+  }
+
+  .logo-container img {
+    width: 260px;
+  }
+
+  .category-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+  .hero-image {
+    height: 120px;
+  }
+
+  .cafe-menu {
+    gap: 16px;
+  }
+
+  .cafe-item {
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .cafe-item-img {
+    width: 50px;
+    height: 50px;
+    border-width: 3px;
+  }
+
+  .cafe-name {
+    font-size: 1.05rem;
+  }
+
+  .cafe-price {
+    font-size: 1.25rem;
+  }
+
+  .back-button {
+    font-size: 1.1rem;
+    padding: 8px 30px;
+  }
+
+
+        /* Responsive (conservé et légèrement optimisé) */
+        @media (max-width: 768px) {
+            .menu-title { font-size: 3.2rem; margin-bottom: 50px; }
+            .section-tab { 
+                height: 180px; 
+                width: 92vw; 
+                border-width: 5px; 
+            }
+            .tab-content i { font-size: 2.6rem; }
+            .tab-content div { font-size: 2rem; }
+            .logo-container img { width: 75vw; max-width: 300px; }
+            .logo-subtitle { font-size: 1.15rem; padding: 0 15px; }
+        }
+
+        @media (max-width: 480px) {
+            .menu-title { font-size: 2.6rem; }
+            .section-tab { height: 155px; border-width: 4px; }
+            .tab-content i { font-size: 2.2rem; }
+            .tab-content div { font-size: 1.7rem; }
+            .logo-subtitle { font-size: 1.05rem; }
+        }
+
+        @media (max-width: 360px) {
+            .menu-title { font-size: 2.3rem; }
+            .section-tab { height: 140px; }
+            .tab-content i { font-size: 2rem; }
+            .tab-content div { font-size: 1.6rem; }
+            .logo-container img { width: 70vw; max-width: 240px; }
+            .logo-subtitle { font-size: 1rem; }
+        }
+        @media (max-width: 360px) {
+  .section-tab {
+    margin: 20px auto;
+  }
+
+  .tab-content div {
+    letter-spacing: 1px;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <div class="logo-container">
+    <img src="image/Golds food.png" alt="Gold Food">
+
+    <p class="logo-subtitle">
+        Bienvenue chez Gold Food, votre destination incontournable pour une cuisine rapide, savoureuse et généreuse ! 
+        Découvrez nos pizzas croustillantes, burgers gourmands, sandwichs frais et plats copieux, préparés avec des ingrédients de qualité. 
+        Une explosion de saveurs dans une ambiance moderne et conviviale, pour un moment plaisir à tout moment de la journée.
+    </p>
+</div>
+
+    <h1 class="menu-title">Menu</h1>
+
+    
+
+    <a href="pizza.html" class="section-tab">
+        <img src="image/pizza.jpg" alt="Pizza">
+        <div class="tab-content">
+            <i class="fas fa-pizza-slice"></i>
+            <div>Pizza</div>
+        </div>
+    </a>
+
+    <a href="food.html" class="section-tab">
+        <img src="image/fast food.jpg" alt="Food">
+        <div class="tab-content">
+            <i class="fas fa-hamburger"></i>
+            <div>Fast Food</div>
+        </div>
+    </a>
+    <a href="plats.html" class="section-tab">
+    <img src="image/Plats.jpg" alt="Plats & Sandwichs">
+    <div class="tab-content">
+        <i class="fas fa-plate-wheat"></i>
+        <div>Plats </div>
+    </div>
+</a>
+   <a href="sandwitsh.html" class="section-tab">
+    <img src="image/sandwish.jpg" alt="Plats & Sandwichs">
+    <div class="tab-content">
+        <i class="fas fa-hotdog"></i>
+        <div>Sandwichs </div>
+    </div>
+</a>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                Merci pour votre fidélité<br>
+                <span>Une expérience unique alliant saveurs authentiques et ambiance chaleureuse</span>
+            </div>
+            <div class="footer-phone">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <strong>54 800 666</strong>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="https://www.facebook.com/?locale=fr_FR" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="copyright">
+                © GOLD'S FOOD
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
